@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Build outputs
+dist/
+.next/
+out/
+coverage/
+
+# Raw & built large datasets
+Backend/data/raw/
+Backend/data/medicines.json
+Backend/data/generics.json
+Backend/data/build-report.json
+*.csv
+*.xlsx
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

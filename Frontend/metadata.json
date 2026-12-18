@@ -1,0 +1,6 @@
+{
+  "name": "PrescriptionSaathi",
+  "description": "Upload or capture an Indian prescription to compare exact-salt Jan Aushadhi generic alternatives and estimated monthly savings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

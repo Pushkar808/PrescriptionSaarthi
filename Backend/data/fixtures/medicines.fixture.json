@@ -1,0 +1,72 @@
+[
+  {
+    "id": "m_000001",
+    "brand": "Pantocid 40 Tablet",
+    "searchKey": "pantocid 40",
+    "manufacturer": "Sun Pharma",
+    "salts": [{ "name": "pantoprazole", "strengthValue": 40, "strengthUnit": "mg" }],
+    "saltKey": "pantoprazole:40mg",
+    "form": "tablet",
+    "release": "immediate",
+    "mrp": 142.0,
+    "packSize": 15,
+    "packUnit": "tablet",
+    "pricePerUnit": 9.47
+  },
+  {
+    "id": "m_000002",
+    "brand": "Dolo 650 Tablet",
+    "searchKey": "dolo 650",
+    "manufacturer": "Micro Labs",
+    "salts": [{ "name": "paracetamol", "strengthValue": 650, "strengthUnit": "mg" }],
+    "saltKey": "paracetamol:650mg",
+    "form": "tablet",
+    "release": "immediate",
+    "mrp": 30.0,
+    "packSize": 15,
+    "packUnit": "tablet",
+    "pricePerUnit": 2.0
+  },
+  {
+    "id": "m_000003",
+    "brand": "Thyronorm 50mcg Tablet",
+    "searchKey": "thyronorm 50mcg",
+    "manufacturer": "Abbott",
+    "salts": [{ "name": "levothyroxine", "strengthValue": 50, "strengthUnit": "mcg" }],
+    "saltKey": "levothyroxine:50mcg",
+    "form": "tablet",
+    "release": "immediate",
+    "mrp": 180.0,
+    "packSize": 120,
+    "packUnit": "tablet",
+    "pricePerUnit": 1.5
+  },
+  {
+    "id": "m_000004",
+    "brand": "Alprax 0.5 Tablet",
+    "searchKey": "alprax 0.5",
+    "manufacturer": "Torrent Pharma",
+    "salts": [{ "name": "alprazolam", "strengthValue": 0.5, "strengthUnit": "mg" }],
+    "saltKey": "alprazolam:0.5mg",
+    "form": "tablet",
+    "release": "immediate",
+    "mrp": 60.0,
+    "packSize": 15,
+    "packUnit": "tablet",
+    "pricePerUnit": 4.0
+  },
+  {
+    "id": "m_000005",
+    "brand": "Glycomet-SR 500 Tablet",
+    "searchKey": "glycomet-sr 500",
+    "manufacturer": "USV",
+    "salts": [{ "name": "metformin", "strengthValue": 500, "strengthUnit": "mg" }],
+    "saltKey": "metformin:500mg",
+    "form": "tablet",
+    "release": "sr",
+    "mrp": 45.0,
+    "packSize": 20,
+    "packUnit": "tablet",
+    "pricePerUnit": 2.25
+  }
+]

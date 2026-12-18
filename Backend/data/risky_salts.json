@@ -1,0 +1,33 @@
+{
+  "narrowTherapeuticIndex": [
+    "levothyroxine",
+    "warfarin",
+    "acenocoumarol",
+    "phenytoin",
+    "carbamazepine",
+    "valproate",
+    "sodium valproate",
+    "lamotrigine",
+    "levetiracetam",
+    "phenobarbital",
+    "lithium",
+    "digoxin",
+    "cyclosporine",
+    "tacrolimus",
+    "theophylline"
+  ],
+  "restricted": [
+    "insulin",
+    "morphine",
+    "fentanyl",
+    "tramadol",
+    "codeine",
+    "alprazolam",
+    "clonazepam",
+    "diazepam",
+    "lorazepam",
+    "zolpidem",
+    "methylphenidate",
+    "buprenorphine"
+  ]
+}

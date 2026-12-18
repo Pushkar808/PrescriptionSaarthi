@@ -1,0 +1,62 @@
+[
+  {
+    "id": "g_000001",
+    "source": "janaushadhi",
+    "brand": "Pantoprazole Tablets IP 40 mg",
+    "searchKey": "pantoprazole 40 mg",
+    "manufacturer": "BPPI / Jan Aushadhi",
+    "salts": [{ "name": "pantoprazole", "strengthValue": 40, "strengthUnit": "mg" }],
+    "saltKey": "pantoprazole:40mg",
+    "form": "tablet",
+    "release": "immediate",
+    "mrp": 12.0,
+    "packSize": 10,
+    "packUnit": "tablet",
+    "pricePerUnit": 1.2
+  },
+  {
+    "id": "g_000002",
+    "source": "janaushadhi",
+    "brand": "Paracetamol Tablets IP 650 mg",
+    "searchKey": "paracetamol 650 mg",
+    "manufacturer": "BPPI / Jan Aushadhi",
+    "salts": [{ "name": "paracetamol", "strengthValue": 650, "strengthUnit": "mg" }],
+    "saltKey": "paracetamol:650mg",
+    "form": "tablet",
+    "release": "immediate",
+    "mrp": 9.0,
+    "packSize": 10,
+    "packUnit": "tablet",
+    "pricePerUnit": 0.9
+  },
+  {
+    "id": "g_000003",
+    "source": "janaushadhi",
+    "brand": "Levothyroxine Sodium Tablets IP 50 mcg",
+    "searchKey": "levothyroxine sodium 50 mcg",
+    "manufacturer": "BPPI / Jan Aushadhi",
+    "salts": [{ "name": "levothyroxine", "strengthValue": 50, "strengthUnit": "mcg" }],
+    "saltKey": "levothyroxine:50mcg",
+    "form": "tablet",
+    "release": "immediate",
+    "mrp": 30.0,
+    "packSize": 100,
+    "packUnit": "tablet",
+    "pricePerUnit": 0.3
+  },
+  {
+    "id": "g_000004",
+    "source": "janaushadhi",
+    "brand": "Metformin Tablets IP 500 mg (Immediate Release)",
+    "searchKey": "metformin 500 mg (immediate release)",
+    "manufacturer": "BPPI / Jan Aushadhi",
+    "salts": [{ "name": "metformin", "strengthValue": 500, "strengthUnit": "mg" }],
+    "saltKey": "metformin:500mg",
+    "form": "tablet",
+    "release": "immediate",
+    "mrp": 10.0,
+    "packSize": 10,
+    "packUnit": "tablet",
+    "pricePerUnit": 1.0
+  }
+]

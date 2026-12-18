@@ -1,0 +1,96 @@
+substitutions:
+  _REGION: asia-south1
+  _AR_REPO: prescription-saathi
+  _API_SERVICE: prescription-saathi-api
+  _WEB_SERVICE: prescription-saathi-web
+  _API_URL: ""
+  _GEMINI_MODEL: gemini-4-hydrogen
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+steps:
+  # 1. Install and run Backend unit, integration, and eval tests
+  - name: node:20-slim
+    id: test-backend
+    dir: Backend
+    entrypoint: bash
+    args:
+      - -c
+      - |
+        npm ci
+        npm test
+
+  # 2. Build Backend container image
+  - name: gcr.io/cloud-builders/docker
+    id: build-api
+    waitFor: ["test-backend"]
+    args:
+      - build
+      - -t
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/api:${SHORT_SHA}
+      - ./Backend
+
+  # 3. Push Backend container image
+  - name: gcr.io/cloud-builders/docker
+    id: push-api
+    waitFor: ["build-api"]
+    args:
+      - push
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/api:${SHORT_SHA}
+
+  # 4. Deploy Backend to Cloud Run (min-instances=0, 1Gi for 193k medicines index)
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    id: deploy-api
+    waitFor: ["push-api"]
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - ${_API_SERVICE}
+      - --image=${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/api:${SHORT_SHA}
+      - --region=${_REGION}
+      - --service-account=sa-prescription-api@${PROJECT_ID}.iam.gserviceaccount.com
+      - --allow-unauthenticated
+      - --set-env-vars=NODE_ENV=production,GEMINI_MODEL=${_GEMINI_MODEL},ALLOWED_ORIGIN=*
+      - --set-secrets=GEMINI_API_KEY=gemini-api-key:latest,GEMINI_API_KEY_BACKUP=gemini-api-key-backup:latest
+      - --memory=1Gi
+      - --min-instances=0
+      - --max-instances=3
+      - --quiet
+
+  # 5. Build Frontend container image (resolving API URL if _API_URL not supplied)
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    id: build-push-web
+    waitFor: ["deploy-api"]
+    entrypoint: bash
+    args:
+      - -c
+      - |
+        API_URL="${_API_URL}"
+        if [ -z "$API_URL" ]; then
+          API_URL="$(gcloud run services describe ${_API_SERVICE} --region=${_REGION} --format='value(status.url)')"
+        fi
+        docker build \
+          --build-arg NEXT_PUBLIC_API_BASE_URL="$API_URL" \
+          --build-arg NEXT_PUBLIC_USE_MOCK_API=false \
+          -t ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/web:${SHORT_SHA} \
+          ./Frontend
+        docker push ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/web:${SHORT_SHA}
+
+  # 6. Deploy Frontend to Cloud Run (min-instances=0)
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    id: deploy-web
+    waitFor: ["build-push-web"]
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - ${_WEB_SERVICE}
+      - --image=${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/web:${SHORT_SHA}
+      - --region=${_REGION}
+      - --allow-unauthenticated
+      - --memory=512Mi
+      - --min-instances=0
+      - --max-instances=3
+      - --quiet
