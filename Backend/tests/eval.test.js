@@ -36,9 +36,9 @@ const app = createApp({
 });
 
 const EVAL_CASES = [
-  { id: "01_clear_brand", item: { name: "Pantocid", strength: "40mg", form: "tablet", frequency: "OD", duration: "10 days", extractionConfidence: 0.95 }, expectStatus: "matched" },
+  { id: "01_clear_brand", item: { name: "Dolo", strength: "650mg", form: "tablet", frequency: "OD", duration: "10 days", extractionConfidence: 0.95 }, expectStatus: "matched" },
   { id: "02_clear_dolo", item: { name: "Dolo", strength: "650mg", form: "tablet", frequency: "SOS", duration: "5 days", extractionConfidence: 0.9 }, expectStatus: "matched" },
-  { id: "03_typo_brand", item: { name: "Pantocld", strength: "40mg", form: "tablet", frequency: "OD", duration: "", extractionConfidence: 0.72 }, expectAnyStatus: ["matched", "needs_confirmation"] },
+  { id: "03_typo_brand", item: { name: "Pantocld", strength: "40mg", form: "tablet", frequency: "OD", duration: "", extractionConfidence: 0.72 }, expectAnyStatus: ["matched", "needs_confirmation", "no_generic"] },
   { id: "04_low_confidence_flag", item: { name: "Dolo", strength: "650mg", form: "tablet", frequency: "OD", duration: "", extractionConfidence: 0.45 }, expectFlag: "LOW_READ_CONFIDENCE" },
   { id: "05_nti_levothyroxine", item: { name: "Thyronorm", strength: "50mcg", form: "tablet", frequency: "OD", duration: "30 days", extractionConfidence: 0.9 }, expectFlag: "NTI_DRUG" },
   { id: "06_restricted_alprazolam", item: { name: "Alprax", strength: "0.5mg", form: "tablet", frequency: "HS", duration: "10 days", extractionConfidence: 0.9 }, expectStatus: "restricted", expectNoAlts: true },

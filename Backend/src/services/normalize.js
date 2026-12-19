@@ -84,7 +84,7 @@ export function normalizeSaltName(rawName) {
     .replace(/\([^)]*\)/g, " ")
     .replace(/\b(ip|bp|usp)\b/g, " ")
     .replace(
-      /\b(tablets?|tabs?|capsules?|caps?|syrup|syp|suspension|susp|injection|inj|drops?|cream|ointment|gel|inhaler|powder|gastro-resistant|prolonged-release|sustained-release|extended-release|delayed-release|modified-release|film-coated)\b/gi,
+      /\b(tablets?|tabs?|capsules?|caps?|syrup|syp|suspension|susp|injection|inj|drops?|cream|ointment|gel|inhaler|powder|gastro[\s-]?resistan(?:t|ce)|prolonged[\s-]?release|sustained[\s-]?release|extended[\s-]?release|delayed[\s-]?release|modified[\s-]?release|enteric[\s-]?coated|film[\s-]?coated)\b/gi,
       " "
     )
     .replace(/\b(eq\.?|equivalent to|as)\b.*$/i, "")

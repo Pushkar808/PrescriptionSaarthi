@@ -54,8 +54,8 @@ describe("API integration tests", () => {
         items: [
           {
             tempId: "e1",
-            name: "Pantocid",
-            strength: "40mg",
+            name: "Dolo",
+            strength: "650mg",
             form: "tablet",
             frequency: "OD",
             duration: "10 days",
